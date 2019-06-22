@@ -1,4 +1,3 @@
-Option #1 - Operation as a systemd Service (RECOMMENDED)
 autorx2mysql can be operated in a 'continuous' mode, running as a systemd service.
 
 To set this up, the UDP_to_MySQL_logger.service file (located in /) must be edited to include your username, and the path to this directory.
@@ -25,13 +24,18 @@ If you are not running auto_rx as the 'pi' user, you will need to edit the auto_
 
 Once/if edited, install and start the service using:
 
+
 `$ sudo systemctl enable UDP_to_MySQL_logger.service`
+
 `$ sudo systemctl start UDP_to_MySQL_logger.service`
 
+
 The log output can be viewed by running:
+
 
 `$ sudo journalctl -u UDP_to_MySQL_logger.service -f -n`
 
 To stop the service, simply run:
+
 
 `$ sudo systemctl stop UDP_to_MySQL_logger.service`
